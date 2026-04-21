@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Viagem Bahia 🌊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       VARIÁVEIS E RESET
+    ============================================= */
+    :root {
+      --bg:           #F7F2EA;
+      --surface:      #FFFFFF;
+      --surface-2:    #F0EBE1;
+      --primary:      #006B77;
+      --primary-dk:   #004E59;
+      --primary-lt:   #D8F0F3;
+      --accent:       #D4860E;
+      --accent-lt:    #FEF0D8;
+      --text:         #1A2332;
+      --text-muted:   #718096;
+      --border:       #E5DDD0;
+      --success:      #1E9E6B;
+      --success-lt:   #D6F5EB;
+      --danger:       #D64040;
+      --danger-lt:    #FDEAEA;
+      --warn:         #B87B00;
+      --warn-lt:      #FFF6DC;
+
+      /* Categorias */
+      --cat-hosp:    #006B77;
+      --cat-transp:  #2563EB;
+      --cat-alim:    #D4860E;
+      --cat-passeio: #1E9E6B;
+      --cat-compras: #7C3AED;
+
+      --radius:  14px;
+      --radius-sm: 8px;
+      --shadow:  0 2px 12px rgba(0,0,0,0.07);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+
+      --nav-h: 72px;
+      --safe-b: env(safe-area-inset-bottom, 0px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =============================================
+       LAYOUT PRINCIPAL
+    ============================================= */
+    .app-wrapper {
+      max-width: 430px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      position: relative;
+      background: var(--bg);
+    }
+
+    .page { display: none; padding: 0 0 calc(var(--nav-h) + var(--safe-b) + 16px); }
+    .page.active { display: block; animation: fadeIn .25s ease; }
+
+    @keyframes fadeIn { from { opacity:0; transform:translateY(6px) } to { opacity:1; transform:none } }
+
+    /* =============================================
+       HEADER HERO
+    ============================================= */
+    .hero {
+      background: linear-gradient(145deg, var(--primary-dk) 0%, var(--primary) 60%, #00929E 100%);
+      padding: 52px 20px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-wave {
+      position: absolute;
+      bottom: -1px; left: 0; right: 0;
+      height: 28px;
+    }
+    .hero-wave svg { width:100%; height:100%; display:block; }
+
+    .hero-label {
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.65);
+      margin-bottom: 4px;
+    }
+    .hero-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 2px;
+    }
+    .hero-sub {
+      font-size: 13px;
+      color: rgba(255,255,255,.7);
+      margin-bottom: 24px;
+    }
+    .hero-total-card {
+      background: rgba(255,255,255,.13);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .hero-total-label { font-size: 12px; color: rgba(255,255,255,.7); margin-bottom: 2px; }
+    .hero-total-value {
+      font-family: 'Syne', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+    }
+    .hero-total-parcelas {
+      text-align: right;
+      font-size: 11px;
+      color: rgba(255,255,255,.65);
+    }
+    .hero-total-parcelas span {
+      display: block;
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: rgba(255,255,255,.9);
+    }
+
+    /* =============================================
+       SEÇÃO GENÉRICA
+    ============================================= */
+    .section { padding: 20px 16px 0; }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    /* =============================================
+       CARDS DE CATEGORIA
+    ============================================= */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .cat-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      border-left: 4px solid transparent;
+      cursor: pointer;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .cat-card:active { transform: scale(.97); }
+    .cat-card.hosp    { border-color: var(--cat-hosp); }
+    .cat-card.transp  { border-color: var(--cat-transp); }
+    .cat-card.alim    { border-color: var(--cat-alim); }
+    .cat-card.passeio { border-color: var(--cat-passeio); }
+    .cat-card.compras { border-color: var(--cat-compras); }
+    .cat-card .cat-icon { font-size: 20px; margin-bottom: 6px; }
+    .cat-card .cat-name { font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 2px; }
+    .cat-card .cat-value {
+      font-family: 'Syne', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .cat-card .cat-count { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+
+    /* =============================================
+       COMPARATIVO
+    ============================================= */
+    .compare-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 10px;
+    }
+    .compare-card .compare-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .compare-card .compare-label { font-size: 13px; font-weight: 600; }
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 20px;
+      letter-spacing: .05em;
+    }
+    .badge.over  { background: var(--danger-lt); color: var(--danger); }
+    .badge.under { background: var(--success-lt); color: var(--success); }
+    .badge.ok    { background: var(--warn-lt); color: var(--warn); }
+
+    .progress-bar-bg {
+      background: var(--surface-2);
+      border-radius: 100px;
+      height: 8px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 100px;
+      transition: width .5s cubic-bezier(.4,0,.2,1);
+      max-width: 100%;
+    }
+    .progress-bar-fill.over  { background: var(--danger); }
+    .progress-bar-fill.under { background: var(--success); }
+    .progress-bar-fill.ok    { background: var(--accent); }
+    .compare-numbers {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .compare-numbers strong { color: var(--text); }
+
+    /* =============================================
+       FORMULÁRIO ADICIONAR
+    ============================================= */
+    .form-hero {
+      background: linear-gradient(145deg, var(--primary-dk), var(--primary));
+      padding: 52px 20px 28px;
+      position: relative;
+    }
+    .form-hero-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .form-hero-sub { font-size: 13px; color: rgba(255,255,255,.65); }
+
+    .form-card {
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      margin: -16px 0 0;
+      padding: 24px 16px;
+      min-height: 100%;
+    }
+
+    .form-group { margin-bottom: 14px; }
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      letter-spacing: .04em;
+    }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      color: var(--text);
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+      -webkit-appearance: none;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-lt);
+      background: var(--surface);
+    }
+    .form-textarea { min-height: 80px; resize: none; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .tipo-toggle { display: flex; gap: 8px; margin-bottom: 14px; }
+    .tipo-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all .2s;
+      text-align: center;
+    }
+    .tipo-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 15px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      cursor: pointer;
+      transition: background .2s, transform .1s;
+    }
+    .btn-primary:active { transform: scale(.98); background: var(--primary-dk); }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 13px;
+      background: transparent;
+      color: var(--danger);
+      border: 1.5px solid var(--danger);
+      border-radius: var(--radius);
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .btn-secondary:active { background: var(--danger-lt); }
+
+    .btn-outline {
+      padding: 10px 18px;
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: var(--radius-sm);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .btn-outline:active { background: var(--primary-lt); }
+
+    /* Parcela toggle no form */
+    .parcel-fields {
+      background: var(--accent-lt);
+      border: 1.5px solid #F0D09A;
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .parcel-fields .form-group { margin-bottom: 10px; }
+    .parcel-fields .form-group:last-child { margin-bottom: 0; }
+
+    /* =============================================
+       LISTA DE GASTOS
+    ============================================= */
+    .gastos-header {
+      background: linear-gradient(145deg, var(--primary-dk), var(--primary));
+      padding: 52px 20px 28px;
+    }
+    .gastos-header-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .gastos-header-sub { font-size: 13px; color: rgba(255,255,255,.65); }
+
+    .filter-chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 14px 16px 0;
+      scrollbar-width: none;
+    }
+    .filter-chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0;
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      transition: all .2s;
+    }
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .gastos-list { padding: 12px 16px 0; }
+
+    .gasto-item {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      animation: slideIn .2s ease;
+    }
+    @keyframes slideIn { from { opacity:0; transform:translateY(-8px) } to { opacity:1; transform:none } }
+
+    .gasto-dot {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .gasto-dot.hosp    { background: #D8F0F3; }
+    .gasto-dot.transp  { background: #DBEAFE; }
+    .gasto-dot.alim    { background: #FEF3D8; }
+    .gasto-dot.passeio { background: #D6F5EB; }
+    .gasto-dot.compras { background: #EDE9FE; }
+
+    .gasto-info { flex: 1; min-width: 0; }
+    .gasto-nome { font-weight: 600; font-size: 14px; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .gasto-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 2px; }
+    .gasto-tag {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 100px;
+      font-weight: 600;
+    }
+    .gasto-tag.local-sal { background: #FEF3D8; color: #9A5F00; }
+    .gasto-tag.local-boi { background: #D6F5EB; color: #0D6E45; }
+    .gasto-tag.parcela   { background: var(--accent-lt); color: var(--accent); }
+    .gasto-obs { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    .gasto-right { text-align: right; flex-shrink: 0; }
+    .gasto-valor {
+      font-family: 'Syne', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .gasto-data { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .gasto-del {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 16px;
+      cursor: pointer;
+      padding: 2px 4px;
+      margin-top: 2px;
+      border-radius: 4px;
+      transition: color .2s;
+    }
+    .gasto-del:active { color: var(--danger); }
+
+    .cat-group-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0 2px;
+      margin-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+    .cat-group-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .cat-group-total {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+    }
+    .empty-state .empty-icon { font-size: 40px; margin-bottom: 12px; }
+    .empty-state p { font-size: 14px; }
+
+    /* =============================================
+       PARCELADOS
+    ============================================= */
+    .parc-hero {
+      background: linear-gradient(145deg, #5B2E9A, #7C3AED);
+      padding: 52px 20px 28px;
+    }
+    .parc-hero-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .parc-hero-sub { font-size: 13px; color: rgba(255,255,255,.65); }
+
+    .parc-summary {
+      background: rgba(255,255,255,.13);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      text-align: center;
+    }
+    .parc-summary-item .label { font-size: 10px; color: rgba(255,255,255,.65); margin-bottom: 2px; }
+    .parc-summary-item .value {
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .parc-item {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      border-left: 4px solid #7C3AED;
+    }
+    .parc-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+    .parc-item-nome { font-weight: 600; font-size: 14px; margin-bottom: 2px; }
+    .parc-item-cat { font-size: 11px; color: var(--text-muted); }
+    .parc-item-total {
+      font-family: 'Syne', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: #7C3AED;
+    }
+    .parc-progress { margin-bottom: 8px; }
+    .parc-bar-bg {
+      background: #EDE9FE;
+      border-radius: 100px;
+      height: 6px;
+      overflow: hidden;
+    }
+    .parc-bar-fill {
+      height: 100%;
+      background: #7C3AED;
+      border-radius: 100px;
+    }
+    .parc-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .parc-parcelas {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .parc-parcel-chip {
+      background: #EDE9FE;
+      color: #7C3AED;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+
+    .parc-toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 10px;
+    }
+    .parc-toggle-label { font-size: 13px; font-weight: 600; }
+    .parc-toggle-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Toggle switch */
+    .toggle-switch { position: relative; width: 44px; height: 24px; }
+    .toggle-switch input { display: none; }
+    .toggle-slider {
+      position: absolute; inset: 0;
+      background: var(--border);
+      border-radius: 100px;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .toggle-slider::before {
+      content: '';
+      position: absolute;
+      width: 18px; height: 18px;
+      left: 3px; top: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform .2s;
+      box-shadow: 0 1px 4px rgba(0,0,0,.2);
+    }
+    .toggle-switch input:checked + .toggle-slider { background: var(--primary); }
+    .toggle-switch input:checked + .toggle-slider::before { transform: translateX(20px); }
+
+    /* =============================================
+       REFERÊNCIAS
+    ============================================= */
+    .ref-hero {
+      background: linear-gradient(145deg, #0F5E3A, #1E9E6B);
+      padding: 52px 20px 28px;
+    }
+    .ref-hero-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .ref-hero-sub { font-size: 13px; color: rgba(255,255,255,.65); }
+
+    .ref-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 14px 16px 0;
+    }
+    .ref-tab {
+      flex: 1;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      text-align: center;
+      transition: all .2s;
+    }
+    .ref-tab.active {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .ref-table {
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .ref-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .ref-row:last-child { border-bottom: none; }
+    .ref-row-icon { font-size: 18px; width: 32px; }
+    .ref-row-info { flex: 1; padding: 0 10px; }
+    .ref-row-name { font-size: 13px; font-weight: 600; }
+    .ref-row-unit { font-size: 11px; color: var(--text-muted); }
+    .ref-row-value {
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .ref-row-value.low  { color: var(--success); }
+    .ref-row-value.mid  { color: var(--accent); }
+    .ref-row-value.high { color: var(--danger); }
+
+    .ref-tip {
+      background: var(--warn-lt);
+      border: 1px solid #F0D09A;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 12px;
+      color: #8A5C00;
+      line-height: 1.5;
+    }
+    .ref-tip strong { font-weight: 700; }
+
+    /* =============================================
+       NAV BOTTOM
+    ============================================= */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      padding: 8px 0 calc(8px + var(--safe-b));
+      z-index: 100;
+      box-shadow: 0 -4px 20px rgba(0,0,0,.07);
+    }
+    .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      padding: 4px 0;
+      transition: opacity .15s;
+    }
+    .nav-item:active { opacity: .6; }
+    .nav-icon { font-size: 22px; line-height: 1; transition: transform .2s; }
+    .nav-item.active .nav-icon { transform: scale(1.15); }
+    .nav-label { font-size: 10px; font-weight: 600; color: var(--text-muted); transition: color .2s; }
+    .nav-item.active .nav-label { color: var(--primary); }
+
+    /* FAB */
+    .fab {
+      position: fixed;
+      bottom: calc(var(--nav-h) + var(--safe-b) + 16px);
+      right: max(16px, calc(50% - 197px));
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      font-size: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(212,134,14,.4);
+      z-index: 99;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .fab:active { transform: scale(.92); box-shadow: 0 2px 8px rgba(212,134,14,.3); }
+
+    /* =============================================
+       TOAST / NOTIFICAÇÃO
+    ============================================= */
+    .toast {
+      position: fixed;
+      top: 60px; left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: var(--text);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transition: all .3s;
+      z-index: 200;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* =============================================
+       MODAL / CONFIRM
+    ============================================= */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.5);
+      z-index: 300;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-overlay.open { display: flex; animation: fadeIn .2s; }
+    .modal-sheet {
+      background: var(--surface);
+      border-radius: var(--radius) var(--radius) 0 0;
+      padding: 20px 20px calc(20px + var(--safe-b));
+      width: 100%;
+      max-width: 430px;
+      animation: slideUp .25s ease;
+    }
+    @keyframes slideUp { from { transform: translateY(100%) } to { transform: none } }
+    .modal-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .modal-text { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.5; }
+    .modal-btns { display: flex; gap: 10px; }
+    .modal-btn-cancel {
+      flex: 1; padding: 13px;
+      background: var(--surface-2);
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px; font-weight: 600;
+      cursor: pointer;
+    }
+    .modal-btn-confirm {
+      flex: 1; padding: 13px;
+      background: var(--danger);
+      color: #fff; border: none;
+      border-radius: var(--radius-sm);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px; font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* =============================================
+       ACTIONS BAR (export/clear)
+    ============================================= */
+    .actions-bar {
+      display: flex;
+      gap: 10px;
+      padding: 0 16px;
+      margin-bottom: 16px;
+    }
+    .actions-bar .btn-outline { flex: 1; }
+
+    /* =============================================
+       MISC
+    ============================================= */
+    .divider { height: 1px; background: var(--border); margin: 16px 0; }
+    .text-muted { color: var(--text-muted); font-size: 12px; }
+
+    /* Scrollbar geral */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 100px; }
+  </style>
+</head>
+
+<body>
+<div class="app-wrapper">
+
+  <!-- =============================================
+       PÁGINA: DASHBOARD
+  ============================================= -->
+  <div class="page active" id="page-dashboard">
+
+    <div class="hero">
+      <div class="hero-label">✈️ Rio de Janeiro → Bahia</div>
+      <div class="hero-title">Viagem Bahia 🌊</div>
+      <div class="hero-sub" id="hero-dates">Salvador · Boipeba</div>
+      <div class="hero-total-card">
+        <div>
+          <div class="hero-total-label">Total Gasto</div>
+          <div class="hero-total-value" id="dash-total">R$ 0,00</div>
+          <div class="text-muted" style="color:rgba(255,255,255,.5);font-size:11px;margin-top:4px;" id="dash-count">0 registro(s)</div>
+        </div>
+        <div class="hero-total-parcelas">
+          <div>+Parcelados</div>
+          <span id="dash-total-com-parc">R$ 0,00</span>
+        </div>
+      </div>
+      <svg class="hero-wave" viewBox="0 0 375 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 28L375 28L375 10C300 10 250 28 187.5 28C125 28 75 10 0 10L0 28Z" fill="#F7F2EA"/>
+      </svg>
+    </div>
+
+    <div class="section" style="padding-top:28px;">
+      <div class="section-title">Por Categoria</div>
+      <div class="cat-grid" id="cat-grid">
+        <!-- gerado por JS -->
+      </div>
+    </div>
+
+    <div class="section" style="margin-top:20px;">
+      <div class="section-title">Comparativo com Estimativas</div>
+      <div id="compare-section">
+        <!-- gerado por JS -->
+      </div>
+    </div>
+
+    <div class="section" style="margin-top:8px; padding-bottom:8px;">
+      <div class="section-title">Ações Rápidas</div>
+      <div class="actions-bar" style="padding:0;">
+        <button class="btn-outline" onclick="exportCSV()">📥 CSV</button>
+        <button class="btn-outline" onclick="exportJSON()">📦 JSON</button>
+        <button class="btn-outline" style="color:var(--danger);border-color:var(--danger);" onclick="openClearModal()">🗑️ Limpar</button>
+      </div>
+    </div>
+
+  </div><!-- /dashboard -->
+
+
+  <!-- =============================================
+       PÁGINA: ADICIONAR GASTO
+  ============================================= -->
+  <div class="page" id="page-add">
+
+    <div class="form-hero">
+      <div class="form-hero-title">Adicionar Gasto</div>
+      <div class="form-hero-sub">Registre seus gastos na viagem</div>
+    </div>
+
+    <div class="form-card">
+
+      <!-- Tipo: normal ou parcelado -->
+      <div class="form-group">
+        <label class="form-label">TIPO</label>
+        <div class="tipo-toggle">
+          <button class="tipo-btn active" id="tipo-normal" onclick="setTipo('normal')">💳 Normal</button>
+          <button class="tipo-btn" id="tipo-parcelado" onclick="setTipo('parcelado')">🔁 Parcelado</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="inp-nome">NOME / DESCRIÇÃO *</label>
+        <input class="form-input" type="text" id="inp-nome" placeholder="Ex: Pousada 3 noites..." autocomplete="off" />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="inp-valor">VALOR (R$) *</label>
+          <input class="form-input" type="number" id="inp-valor" placeholder="0,00" step="0.01" min="0" inputmode="decimal" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inp-data">DATA *</label>
+          <input class="form-input" type="date" id="inp-data" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="inp-cat">CATEGORIA *</label>
+          <select class="form-select" id="inp-cat">
+            <option value="">Selecione...</option>
+            <option value="hosp">🏨 Hospedagem</option>
+            <option value="transp">🚌 Transporte</option>
+            <option value="alim">🍽️ Alimentação</option>
+            <option value="passeio">🌴 Passeios</option>
+            <option value="compras">🛍️ Compras/Extras</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inp-local">LOCAL *</label>
+          <select class="form-select" id="inp-local">
+            <option value="">Selecione...</option>
+            <option value="Salvador">🏙️ Salvador</option>
+            <option value="Boipeba">🌴 Boipeba</option>
+            <option value="Ambos">✈️ Ambos</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Campos parcelamento (aparece só quando tipo=parcelado) -->
+      <div id="parcel-fields-wrap" style="display:none;">
+        <div class="parcel-fields">
+          <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:10px;letter-spacing:.04em;">🔁 CONFIGURAR PARCELAMENTO</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="inp-parcelas">Nº PARCELAS</label>
+              <input class="form-input" type="number" id="inp-parcelas" placeholder="Ex: 6" min="2" max="24" inputmode="numeric" oninput="calcParcela()" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">VALOR/PARCELA</label>
+              <input class="form-input" type="text" id="inp-val-parcela" placeholder="—" readonly style="background:#fff;font-weight:700;color:var(--accent);" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="inp-obs">OBSERVAÇÕES</label>
+        <textarea class="form-textarea" id="inp-obs" placeholder="Notas adicionais..."></textarea>
+      </div>
+
+      <button class="btn-primary" onclick="adicionarGasto()">✅ Salvar Gasto</button>
+
+      <div style="height:12px;"></div>
+    </div>
+
+  </div><!-- /add -->
+
+
+  <!-- =============================================
+       PÁGINA: LISTA DE GASTOS
+  ============================================= -->
+  <div class="page" id="page-gastos">
+
+    <div class="gastos-header">
+      <div class="gastos-header-title">Todos os Gastos</div>
+      <div class="gastos-header-sub" id="gastos-sub">Nenhum gasto registrado</div>
+    </div>
+
+    <div class="filter-chips">
+      <div class="chip active" data-filter="todos" onclick="filtrarGastos(this)">Todos</div>
+      <div class="chip" data-filter="hosp"    onclick="filtrarGastos(this)">🏨 Hospedagem</div>
+      <div class="chip" data-filter="transp"  onclick="filtrarGastos(this)">🚌 Transporte</div>
+      <div class="chip" data-filter="alim"    onclick="filtrarGastos(this)">🍽️ Alimentação</div>
+      <div class="chip" data-filter="passeio" onclick="filtrarGastos(this)">🌴 Passeios</div>
+      <div class="chip" data-filter="compras" onclick="filtrarGastos(this)">🛍️ Compras</div>
+      <div class="chip" data-filter="Salvador" onclick="filtrarGastos(this)">🏙️ Salvador</div>
+      <div class="chip" data-filter="Boipeba" onclick="filtrarGastos(this)">🏝️ Boipeba</div>
+    </div>
+
+    <div class="gastos-list" id="gastos-list">
+      <!-- gerado por JS -->
+    </div>
+
+  </div><!-- /gastos -->
+
+
+  <!-- =============================================
+       PÁGINA: PARCELADOS
+  ============================================= -->
+  <div class="page" id="page-parc">
+
+    <div class="parc-hero">
+      <div class="parc-hero-title">Parcelamentos</div>
+      <div class="parc-hero-sub">Gastos divididos no cartão</div>
+      <div style="height:16px;"></div>
+      <div class="parc-summary" id="parc-summary">
+        <div class="parc-summary-item">
+          <div class="label">Total</div>
+          <div class="value" id="parc-total">R$ 0</div>
+        </div>
+        <div class="parc-summary-item">
+          <div class="label">Parcelas</div>
+          <div class="value" id="parc-qtd">0</div>
+        </div>
+        <div class="parc-summary-item">
+          <div class="label">Já pago</div>
+          <div class="value" id="parc-pago">R$ 0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" style="padding-top:20px;">
+      <div class="parc-toggle-row">
+        <div>
+          <div class="parc-toggle-label">Somar no Total Geral</div>
+          <div class="parc-toggle-sub">Incluir parcelados no total da viagem</div>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="toggle-parc" onchange="toggleParcTotal()" />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Itens Parcelados</div>
+      <div id="parc-list">
+        <!-- gerado por JS -->
+      </div>
+    </div>
+
+  </div><!-- /parc -->
+
+
+  <!-- =============================================
+       PÁGINA: REFERÊNCIAS
+  ============================================= -->
+  <div class="page" id="page-ref">
+
+    <div class="ref-hero">
+      <div class="ref-hero-title">Guia de Custos</div>
+      <div class="ref-hero-sub">Estimativas médias para sua viagem</div>
+    </div>
+
+    <div class="ref-tabs">
+      <button class="ref-tab active" id="ref-tab-sal" onclick="setRefTab('Salvador')">🏙️ Salvador</button>
+      <button class="ref-tab" id="ref-tab-boi" onclick="setRefTab('Boipeba')">🌴 Boipeba</button>
+    </div>
+
+    <div class="section" style="padding-top:16px;">
+      <div class="section-title" id="ref-section-title">Referências — Salvador</div>
+      <div class="ref-table" id="ref-table">
+        <!-- gerado por JS -->
+      </div>
+    </div>
+
+    <div class="section" style="margin-top:16px;">
+      <div class="section-title">💡 Dicas de Economia</div>
+      <div id="ref-dicas"></div>
+    </div>
+
+  </div><!-- /ref -->
+
+
+  <!-- NAV BOTTOM -->
+  <nav class="bottom-nav">
+    <div class="nav-item active" id="nav-dashboard" onclick="goPage('dashboard')">
+      <div class="nav-icon">🏠</div>
+      <div class="nav-label">Início</div>
+    </div>
+    <div class="nav-item" id="nav-gastos" onclick="goPage('gastos')">
+      <div class="nav-icon">📋</div>
+      <div class="nav-label">Gastos</div>
+    </div>
+    <div class="nav-item" id="nav-add" onclick="goPage('add')">
+      <div class="nav-icon">➕</div>
+      <div class="nav-label">Adicionar</div>
+    </div>
+    <div class="nav-item" id="nav-parc" onclick="goPage('parc')">
+      <div class="nav-icon">🔁</div>
+      <div class="nav-label">Parcelados</div>
+    </div>
+    <div class="nav-item" id="nav-ref" onclick="goPage('ref')">
+      <div class="nav-icon">📊</div>
+      <div class="nav-label">Guia</div>
+    </div>
+  </nav>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- MODAL LIMPAR -->
+  <div class="modal-overlay" id="modal-clear">
+    <div class="modal-sheet">
+      <div class="modal-title">🗑️ Limpar Dados?</div>
+      <div class="modal-text">Todos os gastos e parcelamentos serão apagados permanentemente. Esta ação não pode ser desfeita.</div>
+      <div class="modal-btns">
+        <button class="modal-btn-cancel" onclick="closeModal('modal-clear')">Cancelar</button>
+        <button class="modal-btn-confirm" onclick="limparTudo()">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /app-wrapper -->
+
+<!-- =============================================
+     JAVASCRIPT
+============================================= -->
+<script>
+/* ========================
+   ESTADO E DADOS INICIAIS
+======================== */
+const STORAGE_KEY = 'viagem_bahia_v2';
+
+// Carrega ou inicializa dados
+let dados = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+  gastos: [],          // gastos normais
+  parcelados: [],      // gastos parcelados
+  somarParcelas: false // toggle
+};
+
+// Configuração de categorias
+const CATS = {
+  hosp:    { label: 'Hospedagem',    icon: '🏨', cls: 'hosp',    cor: '#006B77' },
+  transp:  { label: 'Transporte',    icon: '🚌', cls: 'transp',  cor: '#2563EB' },
+  alim:    { label: 'Alimentação',   icon: '🍽️', cls: 'alim',    cor: '#D4860E' },
+  passeio: { label: 'Passeios',      icon: '🌴', cls: 'passeio', cor: '#1E9E6B' },
+  compras: { label: 'Compras/Extras',icon: '🛍️', cls: 'compras', cor: '#7C3AED' },
+};
+
+// Referências de custo estimado
+const REFS = {
+  Salvador: [
+    { icon:'🍽️', nome:'Almoço em restaurante', unit:'por refeição', low:25, mid:45, high:80 },
+    { icon:'🍺', nome:'Baianas/lanchão',         unit:'por refeição', low:15, mid:25, high:40 },
+    { icon:'🚌', nome:'Ônibus/metrô',            unit:'por trecho',  low:4,  mid:6,  high:8  },
+    { icon:'🚕', nome:'Uber (centro)',           unit:'por corrida', low:15, mid:25, high:50 },
+    { icon:'🌊', nome:'City Tour Pelourinho',    unit:'por pessoa',  low:40, mid:70, high:120 },
+    { icon:'🍹', nome:'Caipirinha/drinks',       unit:'por bebida',  low:15, mid:22, high:35 },
+    { icon:'🏨', nome:'Hostel/Pousada',          unit:'por noite',   low:70, mid:150,high:350 },
+    { icon:'🎭', nome:'Passeio cultural',        unit:'por pessoa',  low:20, mid:50, high:100 },
+  ],
+  Boipeba: [
+    { icon:'🍽️', nome:'Refeição em pousada',    unit:'por refeição', low:40, mid:60, high:100 },
+    { icon:'🐟', nome:'Frutos do mar',           unit:'por pessoa',  low:60, mid:100,high:180 },
+    { icon:'⛵', nome:'Travessia de barco',      unit:'por trajeto', low:50, mid:80, high:130 },
+    { icon:'🤿', nome:'Mergulho/snorkel',        unit:'por passeio', low:80, mid:120,high:200 },
+    { icon:'🏨', nome:'Pousada',                unit:'por noite',   low:200,mid:400,high:700 },
+    { icon:'🚤', nome:'Passeio de lancha',       unit:'por pessoa',  low:80, mid:130,high:200 },
+    { icon:'🍹', nome:'Drinks/coquetéis',        unit:'por bebida',  low:20, mid:30, high:50  },
+    { icon:'🛵', nome:'Aluguel de buggy/barco',  unit:'por hora',    low:60, mid:100,high:200 },
+  ]
+};
+
+const DICAS = {
+  Salvador: [
+    '🕐 Visitar o Pelourinho de manhã cedo evita filas e o sol forte.',
+    '🍖 Acarajé da Dinha na Pituba é considerado o melhor — chegue cedo!',
+    '🏟️ Prefira táxi pela cidade: mais seguro à noite do que app.',
+    '💳 Muitos locais do centro histórico só aceitam dinheiro.',
+    '🌅 O Elevador Lacerda custa apenas R$ 0,15 — melhor mirante barato da cidade!',
+  ],
+  Boipeba: [
+    '💵 Leve dinheiro em espécie! ATMs são raros ou inexistentes na ilha.',
+    '🌊 A maré baixa (4h-8h) é o melhor momento para as piscinas naturais.',
+    '🔋 Reserve bateria do celular — energia pode cair eventualmente.',
+    '🛒 Compre água e snacks em Salvador antes de embarcar.',
+    '⛵ Negocie pacotes de passeios diretamente com barqueiros locais.',
+  ]
+};
+
+/* ========================
+   UTILITÁRIOS
+======================== */
+const fmt = (v) => 'R$ ' + Number(v).toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
+const genId = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+const salvar = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(dados));
+
+function showToast(msg, dur=2500) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), dur);
+}
+
+/* ========================
+   NAVEGAÇÃO
+======================== */
+let paginaAtual = 'dashboard';
+function goPage(p) {
+  document.getElementById('page-' + paginaAtual).classList.remove('active');
+  document.getElementById('nav-'  + paginaAtual).classList.remove('active');
+  paginaAtual = p;
+  document.getElementById('page-' + p).classList.add('active');
+  document.getElementById('nav-'  + p).classList.add('active');
+  window.scrollTo(0,0);
+
+  // Atualiza a página ao navegar
+  if (p === 'dashboard') renderDashboard();
+  if (p === 'gastos')    renderGastos();
+  if (p === 'parc')      renderParcelados();
+  if (p === 'ref')       renderRef();
+}
+
+/* ========================
+   TIPO DE GASTO (form)
+======================== */
+let tipoAtual = 'normal';
+function setTipo(t) {
+  tipoAtual = t;
+  document.getElementById('tipo-normal').classList.toggle('active', t === 'normal');
+  document.getElementById('tipo-parcelado').classList.toggle('active', t === 'parcelado');
+  document.getElementById('parcel-fields-wrap').style.display = t === 'parcelado' ? 'block' : 'none';
+}
+
+function calcParcela() {
+  const val = parseFloat(document.getElementById('inp-valor').value) || 0;
+  const n   = parseInt(document.getElementById('inp-parcelas').value)  || 0;
+  document.getElementById('inp-val-parcela').value = n > 0 ? fmt(val / n) : '—';
+}
+
+// Recalcular quando valor muda
+document.getElementById('inp-valor').addEventListener('input', calcParcela);
+
+/* ========================
+   ADICIONAR GASTO
+======================== */
+function adicionarGasto() {
+  const nome  = document.getElementById('inp-nome').value.trim();
+  const valor = parseFloat(document.getElementById('inp-valor').value);
+  const data  = document.getElementById('inp-data').value;
+  const cat   = document.getElementById('inp-cat').value;
+  const local = document.getElementById('inp-local').value;
+  const obs   = document.getElementById('inp-obs').value.trim();
+
+  // Validações
+  if (!nome)  { showToast('⚠️ Informe um nome/descrição'); return; }
+  if (!valor || valor <= 0) { showToast('⚠️ Informe um valor válido'); return; }
+  if (!data)  { showToast('⚠️ Informe a data'); return; }
+  if (!cat)   { showToast('⚠️ Selecione uma categoria'); return; }
+  if (!local) { showToast('⚠️ Selecione o local'); return; }
+
+  if (tipoAtual === 'parcelado') {
+    const nParc = parseInt(document.getElementById('inp-parcelas').value);
+    if (!nParc || nParc < 2) { showToast('⚠️ Informe o nº de parcelas (mín. 2)'); return; }
+
+    dados.parcelados.push({
+      id: genId(), nome, valorTotal: valor, nParcelas: nParc,
+      valParcela: valor / nParc, data, cat, local, obs,
+      parcelasPagas: 0
+    });
+    showToast('✅ Parcelamento adicionado!');
+  } else {
+    dados.gastos.push({ id: genId(), nome, valor, data, cat, local, obs });
+    showToast('✅ Gasto salvo!');
+  }
+
+  salvar();
+  limparForm();
+  renderDashboard();
+}
+
+function limparForm() {
+  ['inp-nome','inp-valor','inp-data','inp-obs','inp-parcelas','inp-val-parcela']
+    .forEach(id => document.getElementById(id).value = '');
+  document.getElementById('inp-cat').value   = '';
+  document.getElementById('inp-local').value = '';
+  setTipo('normal');
+}
+
+// Preencher data de hoje
+document.getElementById('inp-data').value = new Date().toISOString().split('T')[0];
+
+/* ========================
+   DASHBOARD
+======================== */
+function totalGastos() {
+  return dados.gastos.reduce((s, g) => s + g.valor, 0);
+}
+function totalParcelados() {
+  return dados.parcelados.reduce((s, p) => s + p.valorTotal, 0);
+}
+
+function renderDashboard() {
+  const total = totalGastos();
+  const totalComParc = total + (dados.somarParcelas ? totalParcelados() : 0);
+
+  document.getElementById('dash-total').textContent = fmt(total);
+  document.getElementById('dash-total-com-parc').textContent = fmt(totalComParc);
+  document.getElementById('dash-count').textContent = dados.gastos.length + ' gasto(s) · ' + dados.parcelados.length + ' parcelado(s)';
+
+  // Cards categoria
+  const grid = document.getElementById('cat-grid');
+  grid.innerHTML = '';
+  Object.entries(CATS).forEach(([key, cat]) => {
+    const gastosCat = dados.gastos.filter(g => g.cat === key);
+    const totalCat  = gastosCat.reduce((s,g) => s + g.valor, 0);
+    grid.innerHTML += `
+      <div class="cat-card ${cat.cls}" onclick="goPage('gastos');filtrarPorCat('${key}')">
+        <div class="cat-icon">${cat.icon}</div>
+        <div class="cat-name">${cat.label}</div>
+        <div class="cat-value">${fmt(totalCat)}</div>
+        <div class="cat-count">${gastosCat.length} item(s)</div>
+      </div>`;
+  });
+
+  // Comparativo
+  renderComparativo();
+}
+
+function renderComparativo() {
+  // Estimativas médias por dia (base: 4 dias em Salvador, 3 em Boipeba)
+  const estimativas = {
+    alim:    { label: 'Alimentação',  est: (45*4)+(60*3)  }, // ~R$360
+    transp:  { label: 'Transporte',   est: (25*4)+(130*2) }, // ~R$360
+    passeio: { label: 'Passeios',     est: (70*2)+(130*2) }, // ~R$400
+  };
+
+  const sec = document.getElementById('compare-section');
+  sec.innerHTML = '';
+
+  Object.entries(estimativas).forEach(([key, ref]) => {
+    const gasto = dados.gastos.filter(g => g.cat === key).reduce((s,g) => s + g.valor, 0);
+    const pct   = ref.est > 0 ? Math.min((gasto / ref.est) * 100, 150) : 0;
+    const over  = gasto > ref.est;
+    const hasData = gasto > 0;
+    const statusCls = !hasData ? 'ok' : over ? 'over' : 'under';
+    const statusLabel = !hasData ? 'Sem gastos' : over ? '▲ Acima' : '▼ Abaixo';
+
+    sec.innerHTML += `
+      <div class="compare-card">
+        <div class="compare-header">
+          <span class="compare-label">${CATS[key].icon} ${ref.label}</span>
+          <span class="badge ${statusCls}">${statusLabel}</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill ${statusCls}" style="width:${pct}%"></div>
+        </div>
+        <div class="compare-numbers">
+          <span>Gasto: <strong>${fmt(gasto)}</strong></span>
+          <span>Estimado: <strong>${fmt(ref.est)}</strong></span>
+        </div>
+      </div>`;
+  });
+}
+
+/* ========================
+   LISTA DE GASTOS
+======================== */
+let filtroAtivo = 'todos';
+
+function renderGastos(filtro) {
+  if (filtro !== undefined) filtroAtivo = filtro;
+
+  const total = dados.gastos.reduce((s,g) => s + g.valor, 0);
+  document.getElementById('gastos-sub').textContent =
+    dados.gastos.length + ' gasto(s) · Total: ' + fmt(total);
+
+  const list = document.getElementById('gastos-list');
+
+  let gastosFiltrados = dados.gastos;
+  if (filtroAtivo !== 'todos') {
+    // Filtro pode ser categoria ou local
+    gastosFiltrados = dados.gastos.filter(g =>
+      g.cat === filtroAtivo || g.local === filtroAtivo
+    );
+  }
+
+  if (gastosFiltrados.length === 0) {
+    list.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">📭</div>
+        <p>Nenhum gasto encontrado</p>
+        <p style="margin-top:8px;font-size:12px;">Toque em ➕ para adicionar</p>
+      </div>`;
+    return;
+  }
+
+  // Agrupa por categoria
+  list.innerHTML = '';
+  Object.entries(CATS).forEach(([key, cat]) => {
+    const items = gastosFiltrados.filter(g => g.cat === key);
+    if (items.length === 0) return;
+    const totalCat = items.reduce((s,g) => s + g.valor, 0);
+
+    list.innerHTML += `
+      <div class="cat-group-header">
+        <span class="cat-group-name" style="color:${cat.cor}">${cat.icon} ${cat.label}</span>
+        <span class="cat-group-total" style="color:${cat.cor}">${fmt(totalCat)}</span>
+      </div>`;
+
+    items.forEach(g => {
+      const localCls = g.local === 'Salvador' ? 'local-sal' : g.local === 'Boipeba' ? 'local-boi' : 'local-sal';
+      const dataBR   = g.data ? g.data.split('-').reverse().join('/') : '—';
+      list.innerHTML += `
+        <div class="gasto-item" id="gasto-${g.id}">
+          <div class="gasto-dot ${cat.cls}">${cat.icon}</div>
+          <div class="gasto-info">
+            <div class="gasto-nome">${g.nome}</div>
+            <div class="gasto-meta">
+              <span class="gasto-tag ${localCls}">${g.local}</span>
+            </div>
+            ${g.obs ? `<div class="gasto-obs">${g.obs}</div>` : ''}
+          </div>
+          <div class="gasto-right">
+            <div class="gasto-valor">${fmt(g.valor)}</div>
+            <div class="gasto-data">${dataBR}</div>
+            <button class="gasto-del" onclick="deletarGasto('${g.id}')" title="Excluir">🗑</button>
+          </div>
+        </div>`;
+    });
+  });
+}
+
+function filtrarGastos(el) {
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  renderGastos(el.dataset.filter);
+}
+
+function filtrarPorCat(cat) {
+  document.querySelectorAll('.chip').forEach(c => {
+    c.classList.toggle('active', c.dataset.filter === cat);
+  });
+  renderGastos(cat);
+}
+
+function deletarGasto(id) {
+  dados.gastos = dados.gastos.filter(g => g.id !== id);
+  salvar();
+  renderGastos();
+  renderDashboard();
+  showToast('🗑️ Gasto removido');
+}
+
+/* ========================
+   PARCELADOS
+======================== */
+function renderParcelados() {
+  document.getElementById('toggle-parc').checked = dados.somarParcelas;
+
+  const total     = dados.parcelados.reduce((s,p) => s + p.valorTotal, 0);
+  const qtdParc   = dados.parcelados.reduce((s,p) => s + p.nParcelas, 0);
+  const totalPago = dados.parcelados.reduce((s,p) => s + (p.parcelasPagas * p.valParcela), 0);
+
+  document.getElementById('parc-total').textContent = fmt(total);
+  document.getElementById('parc-qtd').textContent   = qtdParc + 'x';
+  document.getElementById('parc-pago').textContent  = fmt(totalPago);
+
+  const list = document.getElementById('parc-list');
+  if (dados.parcelados.length === 0) {
+    list.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">🔁</div>
+        <p>Nenhum parcelamento cadastrado</p>
+        <p style="margin-top:8px;font-size:12px;">Adicione um gasto parcelado em ➕</p>
+      </div>`;
+    return;
+  }
+
+  list.innerHTML = '';
+  dados.parcelados.forEach(p => {
+    const cat     = CATS[p.cat] || CATS.compras;
+    const pct     = Math.round((p.parcelasPagas / p.nParcelas) * 100);
+    const dataBR  = p.data ? p.data.split('-').reverse().join('/') : '—';
+    const chips   = Array.from({length: p.nParcelas}, (_,i) => {
+      const pago = i < p.parcelasPagas;
+      return `<span class="parc-parcel-chip" style="${pago ? 'background:#D6F5EB;color:#1E9E6B;' : ''}" onclick="toggleParcPaga('${p.id}',${i})">${i+1}/${p.nParcelas} ${pago?'✓':''}</span>`;
+    }).join('');
+
+    list.innerHTML += `
+      <div class="parc-item">
+        <div class="parc-item-top">
+          <div>
+            <div class="parc-item-nome">${p.nome}</div>
+            <div class="parc-item-cat">${cat.icon} ${cat.label} · ${p.local} · ${dataBR}</div>
+          </div>
+          <div style="text-align:right">
+            <div class="parc-item-total">${fmt(p.valorTotal)}</div>
+            <div style="font-size:11px;color:var(--text-muted)">${p.nParcelas}x ${fmt(p.valParcela)}</div>
+            <button class="gasto-del" onclick="deletarParcelado('${p.id}')" style="margin-top:4px;" title="Excluir">🗑</button>
+          </div>
+        </div>
+        <div class="parc-progress">
+          <div class="parc-bar-bg">
+            <div class="parc-bar-fill" style="width:${pct}%"></div>
+          </div>
+          <div class="parc-bar-label">
+            <span>${p.parcelasPagas} paga(s)</span>
+            <span>${pct}%</span>
+          </div>
+        </div>
+        <div class="parc-parcelas">${chips}</div>
+        ${p.obs ? `<div class="gasto-obs" style="margin-top:8px;">📝 ${p.obs}</div>` : ''}
+      </div>`;
+  });
+}
+
+function toggleParcPaga(id, idx) {
+  const p = dados.parcelados.find(x => x.id === id);
+  if (!p) return;
+  p.parcelasPagas = (p.parcelasPagas === idx + 1) ? idx : idx + 1;
+  salvar();
+  renderParcelados();
+}
+
+function deletarParcelado(id) {
+  dados.parcelados = dados.parcelados.filter(p => p.id !== id);
+  salvar();
+  renderParcelados();
+  showToast('🗑️ Parcelado removido');
+}
+
+function toggleParcTotal() {
+  dados.somarParcelas = document.getElementById('toggle-parc').checked;
+  salvar();
+  renderDashboard();
+}
+
+/* ========================
+   REFERÊNCIAS
+======================== */
+let refLocalAtivo = 'Salvador';
+
+function setRefTab(local) {
+  refLocalAtivo = local;
+  document.getElementById('ref-tab-sal').classList.toggle('active', local === 'Salvador');
+  document.getElementById('ref-tab-boi').classList.toggle('active', local === 'Boipeba');
+  renderRef();
+}
+
+function renderRef() {
+  document.getElementById('ref-section-title').textContent = 'Referências — ' + refLocalAtivo;
+  const refs = REFS[refLocalAtivo];
+  const table = document.getElementById('ref-table');
+
+  table.innerHTML = refs.map(r => `
+    <div class="ref-row">
+      <div class="ref-row-icon">${r.icon}</div>
+      <div class="ref-row-info">
+        <div class="ref-row-name">${r.nome}</div>
+        <div class="ref-row-unit">${r.unit}</div>
+      </div>
+      <div style="text-align:right">
+        <div class="ref-row-value low">${fmt(r.low)}</div>
+        <div style="font-size:10px;color:var(--text-muted)">a</div>
+        <div class="ref-row-value high">${fmt(r.high)}</div>
+      </div>
+    </div>`).join('');
+
+  // Dicas
+  const dicas = DICAS[refLocalAtivo];
+  document.getElementById('ref-dicas').innerHTML = dicas.map(d => `
+    <div class="ref-tip" style="margin-bottom:8px;">${d}</div>
+  `).join('');
+}
+
+/* ========================
+   LIMPAR / EXPORTAR
+======================== */
+function openClearModal()  { document.getElementById('modal-clear').classList.add('open'); }
+function closeModal(id)    { document.getElementById(id).classList.remove('open'); }
+
+function limparTudo() {
+  dados = { gastos:[], parcelados:[], somarParcelas: false };
+  salvar();
+  closeModal('modal-clear');
+  renderDashboard();
+  renderGastos();
+  renderParcelados();
+  showToast('🗑️ Dados apagados');
+}
+
+function exportCSV() {
+  const header = ['ID','Nome','Valor','Data','Categoria','Local','Observações','Tipo'];
+  const rows = [
+    ...dados.gastos.map(g => [g.id, g.nome, g.valor, g.data, CATS[g.cat]?.label||g.cat, g.local, g.obs||'', 'Normal']),
+    ...dados.parcelados.map(p => [p.id, p.nome, p.valorTotal, p.data, CATS[p.cat]?.label||p.cat, p.local, p.obs||'', `Parcelado ${p.nParcelas}x de ${fmt(p.valParcela)}`]),
+  ];
+  const csv = [header, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  download('viagem-bahia.csv', 'text/csv', csv);
+  showToast('📥 CSV exportado!');
+}
+
+function exportJSON() {
+  download('viagem-bahia.json', 'application/json', JSON.stringify(dados, null, 2));
+  showToast('📦 JSON exportado!');
+}
+
+function download(name, type, content) {
+  const a  = document.createElement('a');
+  a.href   = URL.createObjectURL(new Blob([content], {type}));
+  a.download = name;
+  a.click();
+}
+
+/* ========================
+   INICIALIZAÇÃO
+======================== */
+renderDashboard();
+renderRef();
+
+// Fechar modal clicando fora
+document.getElementById('modal-clear').addEventListener('click', function(e) {
+  if (e.target === this) closeModal('modal-clear');
+});
+</script>
+
+</body>
+</html>
